@@ -1,9 +1,25 @@
+// const is used because the bussiness name will not be changed
 const companyName = "Karibu Groceries LTD";
+
+// minimumTonnage is a rule given so it can not be changed
 const minimumTonnage = 1000;
+
+// const is used because the is fully opperating 
 const isOperational = true;
 
+// managerName may be assigned later, so let is used
 let managerName;
+
+
 const closedBranches = null;
+
+
+/*
+const is used to assign variables whose values will not change
+when the code is running.
+let is used to assign variables that may change
+or have not yet been assigned a value.
+*/
 
 console.log(typeof companyName);
 console.log(typeof minimumTonnage);
@@ -11,7 +27,6 @@ console.log(typeof isOperational);
 console.log(typeof managerName);
 console.log(typeof closedBranches);
 
-// dealer name cleanup
 let dealerName = " james BOND ";
 dealerName = dealerName.trim().toLowerCase();
 
@@ -58,130 +73,3 @@ console.log("Produce count:", produce.length);
 let branchProduce = ["Maize", "Beans"];
 let allProduce = produce.concat(branchProduce);
 console.log(allProduce);
-
-function calculateProcurementCost(kg, price) {
-  if (kg < 0 || price < 0) return "Invalid input";
-  return kg * price;
-}
-
-const validateBuyerName = name => name.length >= 2;
-
-function checkUserAuthorization(role) {
-  switch (role) {
-    case "Manager":
-      return "procurement_and_sales";
-    case "Sales Agent":
-      return "sales_only";
-    case "Director":
-      return "view_only";
-    default:
-      return "unauthorized";
-  }
-}
-
-function createSalesRecord(produce, kg, buyer, amount) {
-  return {
-    id: Math.floor(Math.random() * 9000) + 1000,
-    produce,
-    kg,
-    buyer,
-    amount,
-    date: new Date(),
-    credit: false
-  };
-}
-
-let sale = createSalesRecord("Beans", 500, "John Doe", 250000);
-sale.branch = "Maganjo";
-sale.credit = true;
-sale.dueDate = new Date("2026-02-01");
-
-for (let key in sale) {
-  console.log(key, sale[key]);
-}
-
-let weeklyTonnage = [1200, 1500, 980, 2000, 1100, 1800, 1300];
-let total = 0;
-
-for (let i = 0; i < weeklyTonnage.length; i++) {
-  total += weeklyTonnage[i];
-}
-
-console.log("Total tonnage:", total);
-console.log("Average:", total / weeklyTonnage.length);
-
-let salesArray = [
-  createSalesRecord("Beans", 200, "A", 100000),
-  createSalesRecord("Maize", 300, "B", 150000),
-  createSalesRecord("G-nuts", 100, "C", 90000),
-  createSalesRecord("Soybeans", 400, "D", 300000),
-  createSalesRecord("Cow peas", 250, "E", 180000)
-];
-
-salesArray[1].credit = true;
-salesArray[3].credit = true;
-
-let creditCount = 0;
-
-for (let s of salesArray) {
-  if (s.credit) creditCount++;
-}
-
-console.log("Credit sales:", creditCount);
-
-let inventory = [
-  { name: "Beans", tonnage: 500 },
-  { name: "Maize", tonnage: 0 },
-  { name: "G-nuts", tonnage: 300 }
-];
-
-for (let item of inventory) {
-  if (item.tonnage === 0) {
-    console.log(item.name + " is out of stock");
-    break;
-  }
-}
-
-let procurementRecords = [
-  { dealer: "James", produce: "Beans", kg: 1200, cost: 6000000 },
-  { dealer: "Anna", produce: "Maize", kg: 900, cost: 4200000 },
-  { dealer: "James", produce: "G-nuts", kg: 1500, cost: 10800000 },
-  { dealer: "Peter", produce: "Soybeans", kg: 1100, cost: 6380000 },
-  { dealer: "Mary", produce: "Cow peas", kg: 800, cost: 4800000 },
-  { dealer: "Anna", produce: "Beans", kg: 1300, cost: 7150000 }
-];
-
-let validRecords = procurementRecords.filter(r => r.kg >= 1000);
-console.log(validRecords.length);
-
-let totals = procurementRecords.reduce(
-  (acc, r) => {
-    acc.kg += r.kg;
-    acc.cost += r.cost;
-    return acc;
-  },
-  { kg: 0, cost: 0 }
-);
-
-console.log("Total kg:", totals.kg);
-console.log("Total cost:", totals.cost);
-
-let uniqueDealers = [...new Set(procurementRecords.map(r => r.dealer))];
-console.log(uniqueDealers);
-
-let priceList = new Map([
-  ["Beans", 5500],
-  ["Grain Maize", 4800],
-  ["Cow peas", 6000],
-  ["G-nuts", 7200],
-  ["Soybeans", 5800]
-]);
-
-let highest = 0;
-
-for (let [item, price] of priceList) {
-  console.log(item, price);
-  if (price > highest) highest = price;
-}
-
-console.log("Highest price:", highest);
